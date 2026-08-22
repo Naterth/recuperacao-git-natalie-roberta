@@ -41,12 +41,51 @@ void cadastrarAluno() {
     printf("\nAluno cadastrado com sucesso! Matricula: %i\n", novo.matricula);
 }
 
+void listarAlunos() {
+    if (totalAlunos == 0) {
+        printf("\nNenhum aluno cadastrado.\n");
+        return;
+    }
+
+    printf("\n--- Lista de Alunos ---\n");
+    for (int i = 0; i < totalAlunos; i++) {
+        printf("Matricula: %i | Nome: %s | Idade: %i | Nota: %.1f\n",
+               alunos[i].matricula, alunos[i].nome, alunos[i].idade, alunos[i].nota);
+    }
+}
+
+void consultarAluno() {
+    if (totalAlunos == 0) {
+        printf("\nNenhum aluno cadastrado.\n");
+        return;
+    }
+
+    int matricula;
+    printf("\nDigite a matricula do aluno: ");
+    scanf("%i", &matricula);
+
+    for (int i = 0; i < totalAlunos; i++) {
+        if (alunos[i].matricula == matricula) {
+            printf("\n--- Aluno Encontrado ---\n");
+            printf("Matricula: %i\n", alunos[i].matricula);
+            printf("Nome: %s\n", alunos[i].nome);
+            printf("Idade: %i\n", alunos[i].idade);
+            printf("Nota: %.1f\n", alunos[i].nota);
+            return;
+        }
+    }
+
+    printf("\nAluno com matricula %i nao encontrado.\n", matricula);
+}
+
 int main() {
     int opcao;
 
     do {
         printf("\n===== SISTEMA DE CADASTRO DE ALUNOS =====\n");
         printf("1 - Cadastrar aluno\n");
+        printf("2 - Listar alunos\n");
+        printf("3 - Consultar aluno por matricula\n");
         printf("0 - Sair\n");
         printf("Escolha uma opcao: ");
         scanf("%i", &opcao);
@@ -54,6 +93,12 @@ int main() {
         switch (opcao) {
             case 1:
                 cadastrarAluno();
+                break;
+            case 2:
+                listarAlunos();
+                break;
+            case 3:
+                consultarAluno();
                 break;
             case 0:
                 printf("\nEncerrando o programa...\n");
